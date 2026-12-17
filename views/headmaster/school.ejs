@@ -29,7 +29,7 @@
 
   <section class="card form-panel">
     <h2><%- icon('eye') %> School photo</h2>
-    <img class="photo-preview" src="/school-photo" alt="Current school photo">
+    <img class="photo-preview" src="<%= hasPhoto ? '/school-photo' : '/img/campus.webp' %>" alt="Home page preview">
     <p class="muted small"><%= school.photo ? 'This photo is shown on the home page and login page.' : 'No photo uploaded yet; the home page shows a default illustration.' %></p>
     <form method="post" action="/hm/school/photo" enctype="multipart/form-data">
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">

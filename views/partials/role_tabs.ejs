@@ -1,0 +1,8 @@
+<nav class="role-tabs<%= roles.length === 3 ? ' cols-3' : '' %>" aria-label="<%= t('chooseRole') %>">
+  <% roles.forEach(function (r) { %>
+    <a href="<%= action %>?role=<%= r %>" class="role-<%= r %>" <%= r === role ? 'aria-current=page' : '' %>>
+      <span class="role-avatar"><img src="/img/<%= r %>.webp" alt=""></span>
+      <%= t(r) %>
+    </a>
+  <% }) %>
+</nav>

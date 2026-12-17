@@ -4,43 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#075943">
   <meta name="view-transition" content="same-origin">
-  <title><%= title %> · <%= schoolName %></title>
-  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <title><%= title %> · <%= schoolName || t('schoolPortal') %></title>
+  <link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="<%= asset('css/style.css') %>">
   <script src="<%= asset('js/theme.js') %>"></script>
   <script src="<%= asset('js/app.js') %>" defer></script>
 </head>
-<body class="<%= user ? 'has-user' : 'guest' %>"
+<body class="<%= user ? 'has-user' : currentPath === '/' ? 'guest landing-page' : 'guest' %>"
   data-t-show="<%= t('showPassword') %>" data-t-hide="<%= t('hidePassword') %>" data-t-close="<%= t('close') %>"
   data-t-pause="<%= t('pauseAnim') %>" data-t-play="<%= t('playAnim') %>"
   data-t-cancel="<%= t('cancel') %>" data-t-confirm="<%= t('confirm') %>">
   <a class="skip-link" href="#main"><%= t('skipToContent') %></a>
   <div class="nav-progress" aria-hidden="true"></div>
 
+  <% const publicLinks = [['home', 'home'], ['about', 'ourSchool'], ['schemes', 'schemesNav'], ['events', 'eventsNav'], ['contact', 'contact']]; %>
   <header class="topbar">
     <% if (user) { %>
       <button type="button" class="icon-btn only-mobile" data-sidebar-open aria-label="<%= t('menu') %>" aria-controls="sidebar"><%- icon('menu') %></button>
       <button type="button" class="icon-btn only-desktop" data-sidebar-collapse aria-label="<%= t('collapseMenu') %>" title="<%= t('collapseMenu') %>"><%- icon('panel') %></button>
     <% } %>
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/img/favicon.svg" alt="" width="38" height="38">
+    <a class="brand" href="/" aria-label="<%= schoolName || t('schoolPortal') %>">
+      <img class="brand-logo" src="/img/favicon.svg?v=2" alt="" width="48" height="48">
       <span class="brand-text">
-        <strong><%= schoolName %></strong>
-        <small><% if (school.udise_code) { %>UDISE+ <%= school.udise_code %> · <% } %><%= [...new Set([school.district, school.state].filter(Boolean))].join(', ') %></small>
+        <strong><%= schoolName || t('schoolPortal') %></strong>
+        <% if (user) { %><small><%= [school.udise_code && 'UDISE+ ' + school.udise_code, school.district, school.state].filter(Boolean).join(' · ') %></small><% } %>
       </span>
     </a>
 
     <% if (user) { %>
-      <button type="button" class="search-trigger" data-palette-open aria-haspopup="dialog">
+      <button type="button" class="search-trigger" data-palette-open aria-label="<%= t('quickJump') %>" aria-haspopup="dialog">
         <%- icon('search') %><span><%= t('quickJump') %></span><kbd>Ctrl K</kbd>
       </button>
+    <% } else { %>
+      <nav class="public-nav" aria-label="<%= t('menu') %>">
+        <% publicLinks.forEach(function ([id, key]) { %>
+          <a href="/#<%= id %>" <%= currentPath === '/' && id === 'home' ? 'aria-current=location' : '' %>><%= t(key) %></a>
+        <% }) %>
+      </nav>
     <% } %>
 
     <div class="top-actions">
       <details class="dropdown lang-menu">
-        <summary class="icon-btn" aria-label="<%= t('language') %>"><%- icon('globe') %><span class="lang-code"><%= lang.toUpperCase() %></span></summary>
+        <summary class="icon-btn" aria-label="<%= t('language') %>"><%- icon('globe') %><span class="lang-code"><%= user ? lang.toUpperCase() : langNames[lang] %></span><% if (!user) { %><%- icon('chevron-down', 'chev') %><% } %></summary>
         <div class="menu" role="menu">
           <% Object.entries(langNames).forEach(function ([code, label]) { %>
             <a role="menuitem" href="/lang/<%= code %>" lang="<%= code %>" class="<%= code === lang ? 'active' : '' %>"><%= label %><% if (code === lang) { %><%- icon('check-circle') %><% } %></a>
@@ -51,8 +58,22 @@
         <span class="theme-icon-dark"><%- icon('moon') %></span><span class="theme-icon-light"><%- icon('sun') %></span>
       </button>
       <% if (!user) { %>
-        <% if (currentPath !== '/login') { %><a class="btn btn-sm btn-primary" href="/login"><%= t('login') %></a><% } %>
-        <% if (currentPath !== '/register') { %><a class="btn btn-sm btn-ghost hide-xs" href="/register"><%= t('register') %></a><% } %>
+        <% if (currentPath === '/login') { %>
+          <a class="btn top-login" href="/register"><%= t('register') %> <%- icon('arrow-right') %></a>
+        <% } else { %>
+          <a class="btn top-login" href="/login"><%= t('login') %> <%- icon('arrow-right') %></a>
+        <% } %>
+        <details class="dropdown public-menu">
+          <summary class="icon-btn" aria-label="<%= t('menu') %>"><%- icon('menu') %></summary>
+          <nav class="menu" aria-label="<%= t('menu') %>">
+            <% publicLinks.forEach(function ([id, key]) { %>
+              <a href="/#<%= id %>"><%= t(key) %></a>
+            <% }) %>
+            <a href="/#login-roles"><%= t('accessPortal') %></a>
+            <a href="/login"><%= t('login') %></a>
+            <a href="/register"><%= t('register') %></a>
+          </nav>
+        </details>
       <% } else { %>
         <details class="dropdown user-menu">
           <summary class="user-chip">
@@ -78,6 +99,10 @@
   <div class="layout">
     <% if (user) { %>
       <aside class="sidebar" id="sidebar" aria-label="<%= t('menu') %>">
+        <div class="sidebar-head only-mobile">
+          <strong><%= t('menu') %></strong>
+          <button type="button" class="icon-btn" data-sidebar-close aria-label="<%= t('close') %>"><%- icon('x') %></button>
+        </div>
         <nav>
           <% nav.forEach(function (group) { %>
             <div class="nav-group">

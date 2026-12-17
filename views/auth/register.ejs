@@ -1,15 +1,9 @@
 <%- include('../partials/header') %>
-<% const roleIcons = { student: 'backpack', parent: 'heart', teacher: 'pen' }; %>
-<section class="card register-card reveal">
-  <h1><%- icon('user-plus') %> <%= t('registerAs') %>: <%= t(role) %></h1>
-  <nav class="role-tabs cols-3" aria-label="<%= t('chooseRole') %>">
-    <% roles.forEach(function (r) { %>
-      <a href="/register?role=<%= r %>" class="<%= r === role ? 'active' : '' %>" <%= r === role ? 'aria-current=page' : '' %>>
-        <span class="ri"><%- icon(roleIcons[r]) %></span><%= t(r) %>
-      </a>
-    <% }) %>
-  </nav>
-  <div class="alert alert-info">ℹ️ <%= t(role === 'teacher' ? 'registerNote_teacher' : 'registerNote') %></div>
+<section class="card register-card">
+  <h1><%= t('createAccount') %></h1>
+  <p class="muted"><%= t('registerAs') %></p>
+  <%- include('../partials/role_tabs', { action: '/register' }) %>
+  <div class="callout callout-good"><%- icon('info') %><div><%= t(role === 'teacher' ? 'registerNote_teacher' : 'registerNote') %></div></div>
   <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
 
   <form method="post" action="/register" class="form-grid" autocomplete="on">

@@ -26,18 +26,42 @@
 
   /* ---------- Sidebar ---------- */
   const sidebar = document.getElementById('sidebar');
-  const openSidebar = () => { root.classList.add('sidebar-open'); const f = sidebar && sidebar.querySelector('a'); if (f) f.focus({ preventScroll: true }); };
-  const closeSidebar = () => root.classList.remove('sidebar-open');
-  document.querySelectorAll('[data-sidebar-open]').forEach((b) => b.addEventListener('click', openSidebar));
+  const sidebarButtons = document.querySelectorAll('[data-sidebar-open]');
+  let sidebarTrigger;
+  const closeSidebar = () => {
+    if (!root.classList.contains('sidebar-open')) return;
+    root.classList.remove('sidebar-open');
+    sidebarButtons.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    sidebarTrigger?.focus({ preventScroll: true });
+  };
+  sidebarButtons.forEach((button) => {
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      sidebarTrigger = button;
+      root.classList.add('sidebar-open');
+      sidebarButtons.forEach((b) => b.setAttribute('aria-expanded', 'true'));
+      sidebar.querySelector('[data-sidebar-close]').focus();
+    });
+  });
   document.querySelectorAll('[data-sidebar-close]').forEach((b) => b.addEventListener('click', closeSidebar));
   document.querySelectorAll('[data-sidebar-collapse]').forEach((b) => b.addEventListener('click', () => {
     const collapsed = root.classList.toggle('sidebar-collapsed');
     store.set('sms-sidebar', collapsed ? 'collapsed' : 'expanded');
   }));
   if (sidebar) {
+    window.matchMedia('(max-width: 960px)').addEventListener('change', closeSidebar);
+    sidebar.addEventListener('keydown', (e) => {
+      if (!root.classList.contains('sidebar-open') || e.key !== 'Tab') return;
+      const first = sidebar.querySelector('[data-sidebar-close]');
+      const last = sidebar.querySelector('nav > :last-child li:last-child a');
+      if (e.shiftKey && e.target === first || !e.shiftKey && e.target === last) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    });
     // Keep the active item visible in long menus.
     const active = sidebar.querySelector('a.active');
-    if (active) active.scrollIntoView({ block: 'nearest' });
+    if (active && window.matchMedia('(min-width: 961px)').matches) active.scrollIntoView({ block: 'nearest' });
   }
 
   /* ---------- Dropdowns (<details>) ---------- */
@@ -46,6 +70,33 @@
     if (d.open) dropdowns.forEach((o) => { if (o !== d) o.open = false; });
   }));
   document.addEventListener('click', (e) => dropdowns.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }));
+
+  /* ---------- Public navigation and daily thoughts ---------- */
+  const publicMenu = document.querySelector('.public-menu');
+  publicMenu?.addEventListener('click', (e) => {
+    if (e.target.closest('a')) publicMenu.open = false;
+  });
+  if (body.classList.contains('landing-page')) {
+    const links = [...document.querySelectorAll('.public-nav a')];
+    const highlightLocation = () => links.forEach((a) => {
+      if (a.hash === (location.hash || '#home')) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    highlightLocation();
+    window.addEventListener('hashchange', highlightLocation);
+  }
+  const quotes = document.querySelector('[data-quotes]');
+  if (quotes) {
+    const items = [...quotes.querySelectorAll('figure')];
+    let current = 0;
+    const update = () => items.forEach((item, index) => { item.hidden = index !== current; });
+    update();
+    quotes.querySelector('.quote-controls').hidden = items.length < 2;
+    quotes.querySelectorAll('[data-shift]').forEach((button) => button.addEventListener('click', () => {
+      current = (current + Number(button.dataset.shift) + items.length) % items.length;
+      update();
+    }));
+  }
 
   /* ---------- Theme ---------- */
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', () => {
@@ -196,7 +247,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   // Auto-tag common blocks, then reveal every .reveal element (including ones tagged in templates).
-  document.querySelectorAll('.content .card, .content .stat, .role-card, .quote-card, .scheme, .step, .hero-stats > div')
+  document.querySelectorAll('.has-user .content .card, .content .stat')
     .forEach((el) => el.classList.add('reveal'));
   const revealables = [...document.querySelectorAll('.reveal')];
   const show = (el) => {
@@ -229,9 +280,10 @@
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
   }
 
-  /* ---------- Animation play / pause (hero scene + "How it works") ---------- */
+  /* ---------- Animation play / pause for "How it works" ---------- */
   const animButtons = document.querySelectorAll('[data-anim-toggle]');
   const renderAnimButtons = () => animButtons.forEach((b) => {
+    b.hidden = reduceMotion;
     const paused = root.classList.contains('anim-paused');
     b.setAttribute('aria-pressed', String(paused));
     b.setAttribute('aria-label', paused ? T('tPlay', 'Play animation') : T('tPause', 'Pause animation'));
@@ -256,10 +308,18 @@
       steps.forEach((s, j) => { s.classList.toggle('is-active', j === current); s.setAttribute('aria-current', j === current ? 'step' : 'false'); });
     };
     const tick = () => { if (!root.classList.contains('anim-paused') && !document.hidden) show(current + 1); };
-    steps.forEach((s, j) => s.addEventListener('click', () => { show(j); clearInterval(timer); timer = setInterval(tick, 4500); }));
+    if (reduceMotion) return;
+    steps.forEach((s, j) => {
+      const selectStep = document.createElement('button');
+      selectStep.type = 'button';
+      selectStep.className = 'step-select';
+      selectStep.setAttribute('aria-label', s.querySelector('h3').textContent);
+      selectStep.addEventListener('click', () => { show(j); clearInterval(timer); timer = setInterval(tick, 4500); });
+      s.appendChild(selectStep);
+    });
     stepper.classList.add('is-enhanced');
     show(0);
-    if (!reduceMotion) timer = setInterval(tick, 4500);
+    timer = setInterval(tick, 4500);
   });
 
   /* ---------- Print ---------- */
