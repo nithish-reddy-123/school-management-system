@@ -8,6 +8,21 @@
   <a class="btn btn-saffron" href="/parent/leave"><%- icon('send') %> <%= t('applyLeave') %></a>
 </section>
 
+<% if (absenceNotices.length) { %>
+  <section class="card tone-amber" aria-labelledby="absence-notices-title">
+    <div class="card-head"><h2 id="absence-notices-title"><%- icon('megaphone') %> <%= t('absenceNotices') %></h2></div>
+    <ul class="list-rows">
+      <% absenceNotices.forEach(function (notice) { %>
+        <li>
+          <span><%= notice.isToday ? t('childAbsentToday', { name: notice.childName }) :
+            t('childAbsentOnDate', { name: notice.childName, date: utils.formatDate(notice.date) }) %></span>
+          <a class="small" href="/parent/child/<%= notice.studentId %>"><%= t('attendance') %></a>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+<% } %>
+
 <% if (!children.length) { %>
   <section class="card">
     <%- include('../partials/empty', { e: { icon: 'heart', title: 'No children linked yet', text: "Please contact the school office with your child's admission number." } }) %>

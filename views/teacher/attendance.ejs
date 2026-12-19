@@ -13,6 +13,7 @@
     <% if (warning) { %><div class="callout callout-warn"><%- icon('calendar') %><div><%= warning %></div></div><% } %>
     <% if (markedCount) { %><div class="callout callout-info"><%- icon('info') %><div>Attendance already recorded for <%= markedCount %> student(s) on this date. Saving will update it.</div></div><% } %>
 
+    <% if (date === today) { %><p class="muted small"><%= t('absenceNoticeTeacherHint') %></p><% } %>
     <form method="post" action="/teacher/attendance" id="attendanceForm">
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <input type="hidden" name="class_id" value="<%= classId %>">

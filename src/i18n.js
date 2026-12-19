@@ -3,6 +3,10 @@
 // Interface labels in English, Hindi and Telugu. Missing keys fall back to English, then to the key itself.
 const dict = {
   en: {
+    absenceNotices: "Attendance notices",
+    childAbsentToday: "Your child {name} was marked absent today.",
+    childAbsentOnDate: "Your child {name} was marked absent on {date}.",
+    absenceNoticeTeacherHint: "Saving an absence for today posts an alert in the linked parent’s portal. Approved leave does not trigger an alert.",
     dashboard: 'Dashboard', students: 'Students', teachers: 'Teachers', parents: 'Parents',
     users: 'Users', classes: 'Classes', subjects: 'Subjects', exams: 'Exams',
     attendance: 'Attendance', marks: 'Marks Entry', homework: 'Homework', notices: 'Notices',
@@ -96,6 +100,10 @@ const dict = {
     more: 'More', shortcuts: 'Keyboard shortcuts', search: 'Search', results: 'results', all: 'All',
   },
   hi: {
+    absenceNotices: "उपस्थिति सूचनाएँ",
+    childAbsentToday: "आपके बच्चे {name} की आज अनुपस्थिति दर्ज की गई है।",
+    childAbsentOnDate: "आपके बच्चे {name} की {date} को अनुपस्थिति दर्ज की गई थी।",
+    absenceNoticeTeacherHint: "आज की अनुपस्थिति सहेजने पर जुड़े अभिभावक के पोर्टल में सूचना दिखाई देगी। स्वीकृत अवकाश पर सूचना नहीं जाएगी।",
     dashboard: 'डैशबोर्ड', students: 'विद्यार्थी', teachers: 'शिक्षक', parents: 'अभिभावक',
     users: 'उपयोगकर्ता', classes: 'कक्षाएँ', subjects: 'विषय', exams: 'परीक्षाएँ',
     attendance: 'उपस्थिति', marks: 'अंक प्रविष्टि', homework: 'गृहकार्य', notices: 'सूचनाएँ',
@@ -151,142 +159,205 @@ const dict = {
     chooseUsername: 'उपयोगकर्ता नाम चुनें', confirmPassword: 'पासवर्ड की पुष्टि करें',
     passwordRule: 'कम से कम 8 अक्षर, जिनमें अक्षर और अंक दोनों हों।',
     usernameRule: '3–30 अक्षर: छोटे अंग्रेज़ी अक्षर, अंक, बिंदु, डैश या अंडरस्कोर।',
-    class: 'कक्षा', selectClass: 'कक्षा चुनें', select: 'चुनें', dob: 'जन्म तिथि', gender: 'लिंग',
-    boy: 'लड़का', girl: 'लड़की', other: 'अन्य',
-    admissionNoOptional: 'प्रवेश संख्या (यदि पहले से प्रवेश है)', guardianName: 'माता-पिता / अभिभावक का नाम',
-    guardianPhone: 'माता-पिता / अभिभावक का मोबाइल', childrenAdm: 'आपके बच्चों की प्रवेश संख्याएँ',
-    childrenHint: 'अल्पविराम से अलग करें। पता न हो तो कक्षा शिक्षक से पूछें।',
-    relation: 'संबंध', father: 'पिता', mother: 'माता', guardian: 'अभिभावक',
-    employeeId: 'कर्मचारी आईडी', designation: 'पद', designationHint: 'जैसे स्कूल असिस्टेंट (गणित), SGT, PET',
-    qualification: 'योग्यता', submitRegistration: 'पंजीकरण जमा करें',
-    registrationReceived: 'पंजीकरण प्राप्त हुआ! विद्यालय द्वारा विवरण की जाँच के बाद आप लॉग इन कर सकेंगे।',
-    pendingApproval: 'आपका पंजीकरण अभी जाँच की प्रतीक्षा में है (विद्यार्थी व अभिभावक के लिए कक्षा शिक्षक, शिक्षकों के लिए प्रधानाध्यापक)। कृपया बाद में प्रयास करें।',
-    registrationRejected: 'आपका पंजीकरण स्वीकृत नहीं हुआ। कृपया विद्यालय कार्यालय से संपर्क करें।',
-    err_username: 'उपयोगकर्ता नाम 3–30 अक्षरों का हो: छोटे अंग्रेज़ी अक्षर, अंक, बिंदु, डैश या अंडरस्कोर।',
-    err_taken: 'यह उपयोगकर्ता नाम पहले से लिया जा चुका है। कृपया दूसरा चुनें।',
-    err_name: 'कृपया पूरा नाम लिखें।', err_phone: 'मान्य 10 अंकों का मोबाइल नंबर लिखें।',
-    err_email: 'मान्य ईमेल पता लिखें।',
-    err_password: 'पासवर्ड कम से कम 8 अक्षरों का हो, उसमें अक्षर और अंक हों, और उसमें उपयोगकर्ता नाम न हो।',
-    err_mismatch: 'पासवर्ड मेल नहीं खाते।', err_class: 'कृपया कक्षा चुनें।', err_dob: 'मान्य जन्म तिथि लिखें।',
-    err_children: 'कम से कम एक बच्चे की प्रवेश संख्या लिखें।',
-    err_rate: 'इस उपकरण से बहुत अधिक पंजीकरण हुए हैं। कृपया बाद में प्रयास करें।',
-    sec_overview: 'अवलोकन', sec_people: 'लोग', sec_academics: 'शैक्षणिक', sec_welfare: 'कल्याण योजनाएँ',
-    sec_communication: 'संवाद', sec_admin: 'प्रशासन', sec_classroom: 'कक्षा', sec_requests: 'अनुरोध',
-    sec_learning: 'अध्ययन', sec_school: 'विद्यालय', sec_account: 'खाता',
-    goodMorning: 'सुप्रभात', goodAfternoon: 'नमस्कार', goodEvening: 'शुभ संध्या',
-    quickJump: 'पेज खोजें…', quickJumpHint: 'पेज का नाम लिखें और Enter दबाएँ', noResults: 'कोई पेज नहीं मिला',
-    themeToggle: 'लाइट / डार्क थीम बदलें', skipToContent: 'सामग्री पर जाएँ', showPassword: 'पासवर्ड दिखाएँ',
-    hidePassword: 'पासवर्ड छिपाएँ', close: 'बंद करें', menu: 'मेनू', collapseMenu: 'मेनू छोटा या बड़ा करें', backToTop: 'ऊपर जाएँ',
-    howTitle: 'यह कैसे काम करता है', howSub: 'पंजीकरण से रोज़ की पढ़ाई तक, चार आसान चरण',
-    step1_t: 'ऑनलाइन पंजीकरण', step1_d: 'विद्यार्थी, अभिभावक और शिक्षक एक छोटा फ़ॉर्म भरते हैं।',
-    step2_t: 'विद्यालय जाँच करता है', step2_d: 'कक्षा शिक्षक विद्यार्थियों व अभिभावकों की, प्रधानाध्यापक शिक्षकों की जाँच करते हैं।',
-    step3_t: 'भूमिका के अनुसार लॉग इन', step3_d: 'विद्यार्थी, अभिभावक, शिक्षक या प्रधानाध्यापक चुनकर लॉग इन करें।',
-    step4_t: 'सीखें और प्रगति देखें', step4_d: 'हर दिन उपस्थिति, अंक, गृहकार्य और सूचनाएँ देखें।',
-    pauseAnim: 'एनिमेशन रोकें', playAnim: 'एनिमेशन चलाएँ', getStarted: 'शुरू करें', cancel: 'रद्द करें', confirm: 'पुष्टि करें',
-    more: 'और', shortcuts: 'कीबोर्ड शॉर्टकट', search: 'खोजें', results: 'परिणाम', all: 'सभी',
-  },
-  te: {
-    schoolPortal: 'పాఠశాల పోర్టల్', india: 'భారతదేశం', ourSchool: 'మా పాఠశాల', schemesNav: 'పథకాలు', eventsNav: 'కార్యక్రమాలు',
-    accessPortal: 'పోర్టల్ తెరవండి', choosePortal: 'మీ పోర్టల్ ఎంచుకోండి',
-    previousQuote: 'మునుపటి సూక్తి', nextQuote: 'తదుపరి సూక్తి',
-    forgotHint: 'పాస్‌వర్డ్ మర్చిపోయారా? రీసెట్ చేయడానికి పాఠశాల కార్యాలయం లేదా ప్రధానోపాధ్యాయులను సంప్రదించండి.',
-    dashboard: 'డాష్‌బోర్డ్', students: 'విద్యార్థులు', teachers: 'ఉపాధ్యాయులు', parents: 'తల్లిదండ్రులు',
-    users: 'వినియోగదారులు', classes: 'తరగతులు', subjects: 'సబ్జెక్టులు', exams: 'పరీక్షలు',
-    attendance: 'హాజరు', marks: 'మార్కుల నమోదు', homework: 'హోంవర్క్', notices: 'ప్రకటనలు',
-    calendar: 'విద్యా క్యాలెండర్', timetable: 'టైమ్‌టేబుల్', reportCard: 'ప్రోగ్రెస్ కార్డు',
-    leave: 'సెలవు దరఖాస్తులు', grievances: 'ఫిర్యాదులు & సూచనలు',
-    mdm: 'మధ్యాహ్న భోజనం (పీఎం పోషణ్)', scholarships: 'ఉపకార వేతనాలు',
-    entitlements: 'ఉచిత పాఠ్యపుస్తకాలు & యూనిఫారాలు', reports: 'హాజరు నివేదికలు',
-    staffAttendance: 'సిబ్బంది హాజరు', auditLog: 'ఆడిట్ లాగ్', schoolProfile: 'పాఠశాల వివరాలు',
-    profile: 'నా ప్రొఫైల్', changePassword: 'పాస్‌వర్డ్ మార్చండి', logout: 'లాగ్ అవుట్', login: 'లాగిన్',
-    username: 'యూజర్ పేరు', password: 'పాస్‌వర్డ్', welcome: 'స్వాగతం', myChildren: 'నా పిల్లలు',
-    headmaster: 'ప్రధానోపాధ్యాయులు', teacher: 'ఉపాధ్యాయులు', student: 'విద్యార్థి', parent: 'తల్లిదండ్రులు',
-    present: 'హాజరు', absent: 'గైర్హాజరు', onLeave: 'సెలవు', save: 'సేవ్ చేయండి',
-    myStudents: 'నా విద్యార్థులు', applyLeave: 'సెలవు కోసం దరఖాస్తు', loginTitle: 'మీ ఖాతాలోకి లాగిన్ అవ్వండి',
-    loginHint: 'పాఠశాల ఇచ్చిన యూజర్ పేరు మరియు పాస్‌వర్డ్ ఉపయోగించండి.',
-    home: 'హోమ్', language: 'భాష',
-    tagline: 'ప్రతి బిడ్డకు నాణ్యమైన విద్య',
-    hl_free: 'ఉచిత విద్య', hl_free_d: '6 నుండి 10వ తరగతి',
-    hl_meal: 'వేడి మధ్యాహ్న భోజనం', hl_meal_d: 'ప్రతి పాఠశాల రోజు',
-    hl_books: 'ఉచిత పుస్తకాలు & యూనిఫాం', hl_books_d: 'ప్రతి విద్యార్థికి',
-    hl_digital: 'డిజిటల్ పాఠశాల', hl_digital_d: 'హాజరు & మార్కులు ఆన్‌లైన్‌లో',
-    loginAs: '{role} లాగిన్', chooseRole: 'మీరు ఎవరో ఎంచుకోండి',
-    headmasterDesc: 'పాఠశాల, సిబ్బంది, నివేదికలు మరియు ప్రభుత్వ పథకాల నిర్వహణ',
-    teacherDesc: 'హాజరు, మార్కుల నమోదు, హోంవర్క్ మరియు సెలవుల ఆమోదం',
-    studentDesc: 'మీ హాజరు, ప్రోగ్రెస్ కార్డు, హోంవర్క్ మరియు టైమ్‌టేబుల్ చూడండి',
-    parentDesc: 'మీ పిల్లల ప్రగతి చూడండి, ఆన్‌లైన్‌లో సెలవు కోసం దరఖాస్తు చేయండి',
-    roleHint_headmaster: 'ప్రధానోపాధ్యాయులు / పాఠశాల నిర్వాహకుల ఖాతా.',
-    roleHint_teacher: 'ప్రధానోపాధ్యాయులు ఇచ్చిన యూజర్ పేరు ఉపయోగించండి.',
-    roleHint_student: 'మీ యూజర్ పేరు తెలియకపోతే మీ తరగతి ఉపాధ్యాయులను అడగండి.',
-    roleHint_parent: 'ఒకే తల్లిదండ్రుల ఖాతాలో ఈ పాఠశాలలో చదువుతున్న మీ పిల్లలందరూ కనిపిస్తారు.',
-    wrongRole: 'ఇది {role} ఖాతా కాదు. దయచేసి పైన సరైన పాత్రను ఎంచుకోండి.',
-    thoughtForDay: 'నేటి సుభాషితం', wordsToInspire: 'స్ఫూర్తిదాయక సూక్తులు',
-    aboutSchool: 'మా పాఠశాల గురించి', facilities: 'సౌకర్యాలు', usefulInfo: 'ఉపయోగకరమైన సమాచారం',
-    schemes: 'విద్యార్థులకు ప్రభుత్వ పథకాలు', upcomingEvents: 'రాబోయే కార్యక్రమాలు',
-    schoolTimings: 'పాఠశాల సమయాలు', contact: 'సంప్రదించండి', address: 'చిరునామా',
-    childHelpline: 'చైల్డ్ హెల్ప్‌లైన్ (CHILDLINE)', emergency: 'అత్యవసరం',
-    admissions: 'ప్రవేశాలు',
-    admissionsText: 'విద్యా హక్కు (RTE) చట్టం ప్రకారం 6–14 సంవత్సరాల పిల్లలకు విద్య ఉచితం మరియు నిర్బంధం. తల్లిదండ్రులు పిల్లల జనన ధృవీకరణ పత్రం మరియు ఆధార్ కార్డుతో పాఠశాల కార్యాలయాన్ని సంప్రదించండి.',
-    scheme_mdm: 'పీఎం పోషణ్ – ప్రతి పాఠశాల రోజు ఉచిత వేడి మధ్యాహ్న భోజనం',
-    scheme_books: 'సమగ్ర శిక్ష కింద ఉచిత పాఠ్యపుస్తకాలు మరియు యూనిఫారాలు',
-    scheme_scholar: 'అర్హులైన విద్యార్థులకు ప్రీ-మెట్రిక్ మరియు NMMS ఉపకార వేతనాలు',
-    scheme_rte: 'విద్యా హక్కు (RTE) – 8వ తరగతి వరకు ఉచిత మరియు నిర్బంధ విద్య',
-    scheme_apaar: 'అపార్ (APAAR) ఐడీ – ప్రతి విద్యార్థికి జీవితకాల డిజిటల్ విద్యా గుర్తింపు',
-    noEvents: 'రాబోయే కార్యక్రమాలు లేవు.', viewAll: 'అన్నీ చూడండి',
-    register: 'నమోదు', registerAs: 'ఇలా నమోదు చేసుకోండి', newHere: 'కొత్తవారా?', createAccount: 'ఖాతా సృష్టించండి',
-    registerNote: 'మీ ఖాతా సక్రియం కావడానికి ముందు మీ తరగతి ఉపాధ్యాయులు మీ వివరాలను ధృవీకరిస్తారు.',
-    registerNote_teacher: 'మీ ఖాతా సక్రియం కావడానికి ముందు ప్రధానోపాధ్యాయులు మీ వివరాలను ధృవీకరిస్తారు.',
-    alreadyHaveAccount: 'ఇప్పటికే ఖాతా ఉందా?', registrations: 'నమోదు అభ్యర్థనలు',
-    fullName: 'పూర్తి పేరు', mobile: 'మొబైల్ నంబర్', emailOptional: 'ఈమెయిల్ (ఐచ్ఛికం)',
-    chooseUsername: 'యూజర్ పేరు ఎంచుకోండి', confirmPassword: 'పాస్‌వర్డ్ నిర్ధారించండి',
-    passwordRule: 'కనీసం 8 అక్షరాలు, అక్షరాలు మరియు అంకెలు రెండూ ఉండాలి.',
-    usernameRule: '3–30 అక్షరాలు: చిన్న ఆంగ్ల అక్షరాలు, అంకెలు, చుక్క, డాష్ లేదా అండర్‌స్కోర్.',
-    class: 'తరగతి', selectClass: 'తరగతి ఎంచుకోండి', select: 'ఎంచుకోండి', dob: 'పుట్టిన తేదీ', gender: 'లింగం',
-    boy: 'బాలుడు', girl: 'బాలిక', other: 'ఇతర',
-    admissionNoOptional: 'అడ్మిషన్ నంబర్ (ఇప్పటికే చేరి ఉంటే)', guardianName: 'తల్లిదండ్రులు / సంరక్షకుల పేరు',
-    guardianPhone: 'తల్లిదండ్రులు / సంరక్షకుల మొబైల్', childrenAdm: 'మీ పిల్లల అడ్మిషన్ నంబర్లు',
-    childrenHint: 'కామాలతో వేరు చేయండి. తెలియకపోతే తరగతి ఉపాధ్యాయులను అడగండి.',
-    relation: 'సంబంధం', father: 'తండ్రి', mother: 'తల్లి', guardian: 'సంరక్షకులు',
-    employeeId: 'ఉద్యోగి ఐడీ', designation: 'హోదా', designationHint: 'ఉదా: స్కూల్ అసిస్టెంట్ (గణితం), SGT, PET',
-    qualification: 'విద్యార్హత', submitRegistration: 'నమోదు సమర్పించండి',
-    registrationReceived: 'నమోదు అందింది! పాఠశాల మీ వివరాలను ధృవీకరించిన తర్వాత మీరు లాగిన్ అవ్వవచ్చు.',
-    pendingApproval: 'మీ నమోదు ఇంకా ధృవీకరణ కోసం వేచి ఉంది (విద్యార్థులు, తల్లిదండ్రులకు తరగతి ఉపాధ్యాయులు; ఉపాధ్యాయులకు ప్రధానోపాధ్యాయులు). దయచేసి తర్వాత ప్రయత్నించండి.',
-    registrationRejected: 'మీ నమోదు ఆమోదించబడలేదు. దయచేసి పాఠశాల కార్యాలయాన్ని సంప్రదించండి.',
-    err_username: 'యూజర్ పేరు 3–30 అక్షరాలు ఉండాలి: చిన్న ఆంగ్ల అక్షరాలు, అంకెలు, చుక్క, డాష్ లేదా అండర్‌స్కోర్.',
-    err_taken: 'ఈ యూజర్ పేరు ఇప్పటికే తీసుకోబడింది. దయచేసి వేరొకటి ఎంచుకోండి.',
-    err_name: 'దయచేసి పూర్తి పేరు నమోదు చేయండి.', err_phone: 'సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.',
-    err_email: 'సరైన ఈమెయిల్ చిరునామా నమోదు చేయండి.',
-    err_password: 'పాస్‌వర్డ్ కనీసం 8 అక్షరాలు ఉండాలి, అక్షరాలు మరియు అంకెలు ఉండాలి, యూజర్ పేరు ఉండకూడదు.',
-    err_mismatch: 'పాస్‌వర్డ్‌లు సరిపోలలేదు.', err_class: 'దయచేసి తరగతి ఎంచుకోండి.', err_dob: 'సరైన పుట్టిన తేదీ నమోదు చేయండి.',
-    err_children: 'కనీసం ఒక పిల్లల అడ్మిషన్ నంబర్ నమోదు చేయండి.',
-    err_rate: 'ఈ పరికరం నుండి చాలా నమోదులు జరిగాయి. దయచేసి తర్వాత ప్రయత్నించండి.',
-    sec_overview: 'అవలోకనం', sec_people: 'వ్యక్తులు', sec_academics: 'విద్యా వ్యవహారాలు', sec_welfare: 'సంక్షేమ పథకాలు',
-    sec_communication: 'సమాచారం', sec_admin: 'పరిపాలన', sec_classroom: 'తరగతి గది', sec_requests: 'అభ్యర్థనలు',
-    sec_learning: 'అభ్యాసం', sec_school: 'పాఠశాల', sec_account: 'ఖాతా',
-    goodMorning: 'శుభోదయం', goodAfternoon: 'శుభ మధ్యాహ్నం', goodEvening: 'శుభ సాయంత్రం',
-    quickJump: 'పేజీలను వెతకండి…', quickJumpHint: 'పేజీ పేరు టైప్ చేసి Enter నొక్కండి', noResults: 'సరిపోలే పేజీలు లేవు',
-    themeToggle: 'లైట్ / డార్క్ థీమ్ మార్చండి', skipToContent: 'విషయానికి వెళ్ళండి', showPassword: 'పాస్‌వర్డ్ చూపించు',
-    hidePassword: 'పాస్‌వర్డ్ దాచు', close: 'మూసివేయి', menu: 'మెనూ', collapseMenu: 'మెనూను చిన్నది / పెద్దది చేయండి', backToTop: 'పైకి వెళ్ళండి',
-    howTitle: 'ఇది ఎలా పనిచేస్తుంది', howSub: 'నమోదు నుండి రోజువారీ చదువు వరకు, నాలుగు సులభమైన దశలు',
-    step1_t: 'ఆన్‌లైన్‌లో నమోదు', step1_d: 'విద్యార్థులు, తల్లిదండ్రులు, ఉపాధ్యాయులు చిన్న ఫారం నింపుతారు.',
-    step2_t: 'పాఠశాల ధృవీకరిస్తుంది', step2_d: 'తరగతి ఉపాధ్యాయులు విద్యార్థులు, తల్లిదండ్రులను; ప్రధానోపాధ్యాయులు ఉపాధ్యాయులను ధృవీకరిస్తారు.',
-    step3_t: 'పాత్ర ప్రకారం లాగిన్', step3_d: 'విద్యార్థి, తల్లిదండ్రులు, ఉపాధ్యాయులు లేదా ప్రధానోపాధ్యాయులను ఎంచుకుని లాగిన్ అవ్వండి.',
-    step4_t: 'నేర్చుకోండి, ప్రగతిని చూడండి', step4_d: 'ప్రతి రోజు హాజరు, మార్కులు, హోంవర్క్, ప్రకటనలు చూడండి.',
-    pauseAnim: 'యానిమేషన్ ఆపండి', playAnim: 'యానిమేషన్ ప్లే చేయండి', getStarted: 'ప్రారంభించండి', cancel: 'రద్దు చేయి', confirm: 'నిర్ధారించండి',
-    more: 'మరిన్ని', shortcuts: 'కీబోర్డ్ షార్ట్‌కట్‌లు', search: 'వెతకండి', results: 'ఫలితాలు', all: 'అన్నీ',
-  },
-};
+    class: 'कक्षा', sele…8546 tokens truncated…t.id) }, status: 'approved',
+    from_date: { $lte: date }, to_date: { $gte: date },
+  }));
+  const ops = students.map((student) => attendanceUpdate({
+    studentId: student.id, teacherId: req.user.id, date, today,
+    status: req.body[`status_${student.id}`], approvedLeave: approvedLeave.has(student.id),
+  })).filter(Boolean);
+  // Upserts are idempotent, so re-submitting after a partial failure saves the remaining rows.
+  if (ops.length) await col('attendance').bulkWrite(ops, { ordered: false });
+  req.flash('success', `Attendance saved for ${ops.length} student(s) on ${date}.`);
+  res.redirect(`/teacher/attendance?class_id=${classId}&date=${date}`);
+});
 
-const LANGS = Object.keys(dict);
-const LANG_NAMES = { en: 'English', hi: 'हिन्दी', te: 'తెలుగు' };
+/* ---------------- Marks entry (subject teacher) ---------------- */
 
-function translator(lang) {
-  const table = dict[lang] || dict.en;
-  return (key, vars) => {
-    let s = table[key] || dict.en[key] || key;
-    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
-    return s;
-  };
+router.get('/marks', async (req, res) => {
+  const [assignments, exams] = await Promise.all([
+    A.teacherAssignments(req.user.id),
+    col('exams').find({ academic_year: academicYear() }, { projection: { _id: 0 } }).sort({ exam_date: 1, id: 1 }).toArray(),
+  ]);
+  const examId = toInt(req.query.exam_id);
+  const [classId, subjectId] = String(req.query.assignment || '').split('-').map((x) => toInt(x));
+  const assignment = assignments.find((a) => a.class_id === classId && a.subject_id === subjectId) || null;
+  const exam = exams.find((e) => e.id === examId) || null;
+  let students = [];
+  if (assignment && exam) {
+    const rows = await col('marks').find({ exam_id: exam.id, subject_id: subjectId }).toArray();
+    const existing = Object.fromEntries(rows.map((r) => [r.student_id, r.marks_obtained]));
+    students = (await A.studentsInClass(classId)).map((s) => ({ ...s, marks: existing[s.id] ?? '' }));
+  }
+  res.render('teacher/marks', { title: 'Marks Entry', assignments, exams, exam, assignment, students });
+});
+
+router.post('/marks', async (req, res) => {
+  const examId = toInt(req.body.exam_id);
+  const classId = toInt(req.body.class_id);
+  const subjectId = toInt(req.body.subject_id);
+  const [exam, assignments] = await Promise.all([col('exams').findOne({ id: examId }), A.teacherAssignments(req.user.id)]);
+  const allowed = assignments.some((a) => a.class_id === classId && a.subject_id === subjectId);
+  const back = `/teacher/marks?exam_id=${examId}&assignment=${classId}-${subjectId}`;
+  if (!exam || !allowed) {
+    req.flash('error', 'You can only enter marks for subjects assigned to you.');
+    return res.redirect('/teacher/marks');
+  }
+  const invalid = [];
+  const ops = [];
+  let saved = 0;
+  for (const s of await A.studentsInClass(classId)) {
+    const key = { exam_id: examId, student_id: s.id, subject_id: subjectId };
+    const raw = String(req.body[`marks_${s.id}`] ?? '').trim();
+    if (raw === '') {
+      ops.push({ deleteOne: { filter: key } });
+      continue;
+    }
+    const m = Number(raw);
+    if (!Number.isFinite(m) || m < 0 || m > exam.max_marks) {
+      invalid.push(s.full_name);
+      continue;
+    }
+    ops.push({ updateOne: { filter: key, update: { $set: { marks_obtained: Math.round(m * 10) / 10, entered_by: req.user.id } }, upsert: true } });
+    saved++;
+  }
+  if (ops.length) await col('marks').bulkWrite(ops, { ordered: false });
+  if (invalid.length) req.flash('error', `Marks must be between 0 and ${exam.max_marks}. Not saved for: ${invalid.join(', ')}`);
+  req.flash('success', `Marks saved for ${saved} student(s).`);
+  res.redirect(back);
+});
+
+/* ---------------- Homework ---------------- */
+
+router.get('/homework', async (req, res) => {
+  const list = await col('homework').find({ teacher_id: req.user.id }, { projection: { _id: 0 } }).sort({ id: -1 }).limit(100).toArray();
+  const [subjects, classes, assignments] = await Promise.all([
+    byIds('subjects', list.map((h) => h.subject_id)), byIds('classes', list.map((h) => h.class_id)), A.teacherAssignments(req.user.id),
+  ]);
+  const rows = list.filter((h) => subjects.has(h.subject_id) && classes.has(h.class_id)).map((h) => {
+    const c = classes.get(h.class_id);
+    return { ...h, due_date: h.due_date || null, subject_name: subjects.get(h.subject_id).name, class_name: c.name, section: c.section };
+  });
+  res.render('teacher/homework', { title: 'Homework', rows, assignments, today: localDate() });
+});
+
+router.post('/homework', async (req, res) => {
+  const [classId, subjectId] = String(req.body.assignment || '').split('-').map((x) => toInt(x));
+  const allowed = (await A.teacherAssignments(req.user.id)).some((a) => a.class_id === classId && a.subject_id === subjectId);
+  const title = str(req.body.title, 150);
+  const due = str(req.body.due_date, 10);
+  if (!allowed || !title || (due && !isValidDate(due))) {
+    req.flash('error', 'Choose one of your class/subject assignments, a title and a valid due date.');
+    return res.redirect('/teacher/homework');
+  }
+  await insertWithId('homework', {
+    class_id: classId, subject_id: subjectId, teacher_id: req.user.id, title,
+    description: str(req.body.description, 3000) || null, due_date: due || null, created_at: nowLocal(),
+  });
+  req.flash('success', 'Homework posted. Students and parents can see it now.');
+  res.redirect('/teacher/homework');
+});
+
+router.post('/homework/:id/delete', async (req, res) => {
+  const r = await col('homework').deleteOne({ id: toInt(req.params.id), teacher_id: req.user.id });
+  req.flash(r.deletedCount ? 'success' : 'error', r.deletedCount ? 'Homework deleted.' : 'Homework not found.');
+  res.redirect('/teacher/homework');
+});
+
+/* ---------------- Students ---------------- */
+
+router.get('/students', async (req, res) => {
+  const classes = await A.teacherClasses(req.user.id);
+  const classId = classes.some((c) => c.id === toInt(req.query.class_id)) ? toInt(req.query.class_id) : (classes[0] && classes[0].id);
+  let students = [];
+  if (classId) {
+    const list = await A.studentsInClass(classId);
+    students = await Promise.all(list.map(async (s) => ({ ...s, att: await A.attendanceSummary(s.id) })));
+  }
+  res.render('teacher/students', { title: 'My Students', classes, classId, students });
+});
+
+router.get('/students/:id', async (req, res) => {
+  const id = toInt(req.params.id);
+  if (!(await A.teacherCanViewStudent(req.user.id, id))) {
+    return res.status(403).render('error', { title: 'Access denied', status: 403, message: 'This student is not in any of your classes.' });
+  }
+  const overview = await A.studentOverview(id, monthParam(req.query.month));
+  res.render('teacher/student_detail', { title: overview.student.full_name, overview });
+});
+
+/* ---------------- Leave requests ---------------- */
+
+/** Leave request `id` if it belongs to a student in one of this teacher's own classes. */
+async function ownLeave(teacherId, id) {
+  const lr = await col('leave_requests').findOne({ id });
+  if (!lr) return null;
+  const s = await col('users').findOne({ id: lr.student_id, role: 'student' }, { projection: { class_id: 1 } });
+  if (!s || !s.class_id) return null;
+  const cls = await col('classes').findOne({ id: s.class_id, class_teacher_id: teacherId });
+  return cls ? lr : null;
 }
 
-module.exports = { translator, LANGS, LANG_NAMES };
+router.get('/leaves', async (req, res) => {
+  const classes = await col('classes').find({ class_teacher_id: req.user.id }).toArray();
+  const students = classes.length
+    ? await col('users').find({ role: 'student', class_id: { $in: classes.map((c) => c.id) } }, { projection: { _id: 0, id: 1, full_name: 1, roll_no: 1, class_id: 1 } }).toArray()
+    : [];
+  const studentMap = new Map(students.map((s) => [s.id, s]));
+  const classMap = new Map(classes.map((c) => [c.id, c]));
+  const list = students.length
+    ? await col('leave_requests').aggregate([
+      { $match: { student_id: { $in: students.map((s) => s.id) } } },
+      { $addFields: { notPending: { $cond: [{ $eq: ['$status', 'pending'] }, 1, 0] } } },
+      { $sort: { notPending: 1, from_date: -1, id: -1 } },
+      { $limit: 200 },
+      { $project: { _id: 0, notPending: 0 } },
+    ]).toArray()
+    : [];
+  const parents = await byIds('users', list.map((l) => l.requested_by), { id: 1, full_name: 1, phone: 1 });
+  const rows = list.map((lr) => {
+    const s = studentMap.get(lr.student_id);
+    const c = classMap.get(s.class_id);
+    const p = parents.get(lr.requested_by);
+    return {
+      ...lr, student_name: s.full_name, roll_no: s.roll_no ?? null, class_name: c.name, section: c.section,
+      parent_name: p ? p.full_name : null, parent_phone: p ? p.phone || null : null,
+    };
+  });
+  res.render('teacher/leaves', { title: 'Leave Applications', rows });
+});
+
+router.post('/leaves/:id', async (req, res) => {
+  const status = ['approved', 'rejected'].includes(req.body.status) ? req.body.status : null;
+  const lr = await ownLeave(req.user.id, toInt(req.params.id));
+  if (!lr || !status) {
+    req.flash('error', 'Leave application not found.');
+    return res.redirect('/teacher/leaves');
+  }
+  await col('leave_requests').updateOne({ id: lr.id }, { $set: { status, reviewed_by: req.user.id, reviewed_at: nowLocal() } });
+  if (status === 'approved') {
+    // Convert already-recorded absences in the leave period into approved leave; fill unmarked days with leave.
+    const end = lr.to_date < localDate() ? lr.to_date : localDate();
+    const ops = [];
+    for (let d = lr.from_date; d <= end; d = addDays(d, 1)) {
+      if (dayOfWeek(d) === 0) continue;
+      const key = { student_id: lr.student_id, date: d };
+      ops.push({ updateOne: { filter: key, update: { $setOnInsert: { status: 'L', marked_by: req.user.id } }, upsert: true } });
+      ops.push({ updateOne: { filter: { ...key, status: 'A' }, update: { $set: { status: 'L' }, $unset: { parent_absence_notice: '' } } } });
+    }
+    if (ops.length) await col('attendance').bulkWrite(ops, { ordered: true });
+  }
+  req.flash('success', `Leave ${status}.`);
+  res.redirect('/teacher/leaves');
+});
+
+router.get('/timetable', async (req, res) => {
+  res.render('teacher/timetable', { title: 'My Timetable', timetable: await A.timetableForTeacher(req.user.id) });
+});
+
+/* ---------------- Self-registrations: class teacher verifies students and parents of their class ---------------- */
+
+require('./registrationReview')(router, '/teacher/registrations');
+
+module.exports = router;
+module.exports.dashboard = dashboard;
