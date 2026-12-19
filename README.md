@@ -173,3 +173,25 @@ attendance again does not add a duplicate. The dashboard shows up to seven
 days of applicable notices; backdated attendance doesn't generate new notices.
 
 Run the notification tests with `node --test test/absenceNotices*.test.js`.
+
+### School Guide chatbot
+
+Signed-in teachers, students, parents and headmasters can open **School Guide**
+and search their own portal menu in plain language. Portal matches are drawn
+from the role's existing navigation; the guide does not query student records
+or change anything. The page finder works without any AI service.
+
+For **Ask AI**, configure `SCHOOL_CHAT_OLLAMA_URL` and `SCHOOL_CHAT_MODEL`
+on the server. Use a school-managed Ollama instance with the model already
+installed, reachable from the web service; a Render instance cannot reach
+Ollama running on a personal laptop at its own localhost address. Optionally
+set `SCHOOL_CHAT_AUTH_TOKEN` for a protected model gateway. Review the model's
+age-appropriate safeguards and privacy terms before setting
+`SCHOOL_CHAT_STUDENT_ENABLED=true`. This integration does not provide a
+standalone moderation service. The chatbot forwards only the typed question,
+role and language instructions, not school database records. Common email
+addresses and long phone-like numbers are masked; users should still avoid
+typing personal information. Chat history is not persisted by the app and
+each AI question is independent. Test deployment against synthetic data first.
+
+Run the guide checks with `node --test test/schoolChat*.test.js`.

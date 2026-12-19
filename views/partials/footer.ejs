@@ -55,5 +55,8 @@
       </div>
     </dialog>
   <% } %>
+  <% if (user && !user.must_change_password) { %>
+    <%- include('./school_chat') %>
+  <% } %>
 </body>
 </html>

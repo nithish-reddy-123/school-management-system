@@ -57,7 +57,7 @@ app.use(helmet({
 // an update but can still cache unchanged files for a long time.
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const assetVersion = {};
-for (const f of ['css/style.css', 'js/app.js', 'js/theme.js']) {
+for (const f of ['css/style.css', 'js/app.js', 'js/theme.js', 'js/school-chat.js', 'css/school-chat.css']) {
   assetVersion[f] = crypto.createHash('sha256').update(fs.readFileSync(path.join(PUBLIC_DIR, f))).digest('hex').slice(0, 10);
 }
 app.locals.asset = (f) => `/${f}?v=${assetVersion[f] || '0'}`;
@@ -92,6 +92,7 @@ app.use('/hm', require('./routes/headmaster'));
 app.use('/teacher', require('./routes/teacher'));
 app.use('/student', require('./routes/student'));
 app.use('/parent', require('./routes/parent'));
+app.use('/school-chat', require('./routes/schoolChat')());
 
 app.use((req, res) => {
   res.status(404).render('error', { title: 'Page not found', status: 404, message: 'The page you are looking for does not exist.' });

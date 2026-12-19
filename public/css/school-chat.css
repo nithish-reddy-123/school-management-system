@@ -1,0 +1,18 @@
+.school-chat { position: fixed; inset-inline-end: 1rem; bottom: max(6rem, env(safe-area-inset-bottom)); z-index: 25;
+  inline-size: min(23rem, calc(100vw - 2rem)); color: var(--text); }
+.school-chat summary { cursor: pointer; list-style: none; margin-inline-start: auto; width: max-content;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 99px;
+  padding: .55rem .9rem; box-shadow: var(--shadow-lg); font-weight: 700; }
+.school-chat summary::-webkit-details-marker { display: none; }
+.school-chat > section { margin-top: .45rem; padding: .8rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: .85rem; box-shadow: var(--shadow-lg); max-height: min(31rem, 58dvh); overflow: auto; }
+.school-chat-log { max-height: min(13rem, 28dvh); overflow: auto; margin: .55rem 0; }
+.school-chat-line { margin: .35rem 0; padding: .45rem .65rem; border-radius: .55rem; background: var(--surface-2);
+  overflow-wrap: anywhere; }
+.school-chat-line.question { background: var(--surface-3); margin-inline-start: 1.1rem; }
+.school-chat-line p { margin: 0; white-space: pre-line; }
+.school-chat-line a { display: block; }
+.school-chat input[type=text] { width: 100%; }
+.school-chat-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.school-chat [hidden] { display: none !important; }
+@media (min-width: 760px) { .school-chat { bottom: 4.8rem; } }

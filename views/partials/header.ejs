@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="<%= asset('css/style.css') %>">
   <script src="<%= asset('js/theme.js') %>"></script>
   <script src="<%= asset('js/app.js') %>" defer></script>
+  <% if (user && !user.must_change_password) { %>
+    <link rel="stylesheet" href="<%= asset('css/school-chat.css') %>">
+    <script src="<%= asset('js/school-chat.js') %>" defer></script>
+  <% } %>
 </head>
 <body class="<%= user ? 'has-user' : currentPath === '/' ? 'guest landing-page' : 'guest' %>"
   data-t-show="<%= t('showPassword') %>" data-t-hide="<%= t('hidePassword') %>" data-t-close="<%= t('close') %>"

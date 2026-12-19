@@ -1,0 +1,23 @@
+<details class="school-chat" data-school-chat data-role="<%= user.role %>">
+  <summary><%- icon('message') %> School Guide</summary>
+  <section aria-label="School Guide chat">
+    <p>Find a page or ask a general school question. This guide cannot see or change school records.</p>
+    <div class="school-chat-log" role="log" aria-live="polite" aria-label="Chat messages"></div>
+    <form action="/school-chat/ask" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="school-chat-question">Your question</label>
+      <input type="text" name="question" id="school-chat-question" maxlength="600" autocomplete="off" placeholder="Where do I check attendance?" required>
+      <div class="school-chat-actions">
+        <button type="submit" class="btn btn-sm">Find a page</button>
+        <button type="submit" class="btn btn-sm btn-light" data-ask-ai hidden>Ask AI</button>
+      </div>
+    </form>
+    <p class="muted small" role="status" data-chat-status>Use Find a page for portal navigation.</p>
+    <ul hidden aria-hidden="true"><% nav.forEach(function (group) { group.items.forEach(function (item) { %>
+      <li><a href="<%= item.href %>" data-guide-page><%= t(item.key) %></a></li>
+    <% }); }); %>
+      <li><a href="/profile" data-guide-page><%= t('profile') %></a></li>
+      <li><a href="/change-password" data-guide-page><%= t('changePassword') %></a></li>
+    </ul>
+  </section>
+</details>
