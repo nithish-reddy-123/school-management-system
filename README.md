@@ -161,3 +161,15 @@ public/                CSS and a small progressive-enhancement script
 - Bulk student import from a CSV/Excel file
 - Library, transport and fee modules (for schools that need them)
 - Full Hindi translation of every page and more regional languages
+
+### Parent absence notices
+
+When a class teacher records today's attendance and marks a student absent,
+an in-app notice appears on the dashboard of each currently linked parent.
+No SMS, email, WhatsApp message, or AI provider is used. A parent must sign
+in to see the notice. Approved leave does not generate an absence alert.
+A correction to Present or Leave withdraws the notice, and saving the same
+attendance again does not add a duplicate. The dashboard shows up to seven
+days of applicable notices; backdated attendance doesn't generate new notices.
+
+Run the notification tests with `node --test test/absenceNotices*.test.js`.

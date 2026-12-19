@@ -3,6 +3,7 @@ const express = require('express');
 const { col, byIds, insertWithId } = require('../db');
 const { requireRole } = require('../middleware/auth');
 const A = require('../services/academics');
+const { attendanceUpdate, absenceTranslator } = require('../services/absenceNotices');
 const { str, toInt, isValidDate, localDate, localTime, nowLocal, academicYear, addDays, dayOfWeek, monthParam } = require('../utils');
 
 const router = express.Router();
@@ -91,7 +92,7 @@ router.get('/attendance', async (req, res) => {
   const holiday = await col('events').findOne({ type: 'holiday', date });
   res.render('teacher/attendance', {
     title: 'Mark Attendance', classes, classId, date, today, students,
-    markedCount,
+    markedCount, absenceText: absenceTranslator(res.locals.lang),
     warning: dayOfWeek(date) === 0 ? 'The selected date is a Sunday.' : holiday ? `The selected date is a holiday: ${holiday.title}.` : null,
   });
 });
@@ -103,16 +104,20 @@ router.post('/attendance', async (req, res) => {
     req.flash('error', 'Only the class teacher can mark attendance for this class.');
     return res.redirect('/teacher/attendance');
   }
-  if (!isValidDate(date) || date > localDate()) {
+  const today = localDate();
+  if (!isValidDate(date) || date > today) {
     req.flash('error', 'Attendance cannot be marked for a future date.');
     return res.redirect(`/teacher/attendance?class_id=${classId}`);
   }
-  const ops = [];
-  for (const s of await A.studentsInClass(classId)) {
-    const status = req.body[`status_${s.id}`];
-    if (!['P', 'A', 'L'].includes(status)) continue;
-    ops.push({ updateOne: { filter: { student_id: s.id, date }, update: { $set: { status, marked_by: req.user.id } }, upsert: true } });
-  }
+  const students = await A.studentsInClass(classId);
+  const approvedLeave = new Set(await col('leave_requests').distinct('student_id', {
+    student_id: { $in: students.map((student) => student.id) }, status: 'approved',
+    from_date: { $lte: date }, to_date: { $gte: date },
+  }));
+  const ops = students.map((student) => attendanceUpdate({
+    studentId: student.id, teacherId: req.user.id, date, today,
+    status: req.body[`status_${student.id}`], approvedLeave: approvedLeave.has(student.id),
+  })).filter(Boolean);
   // Upserts are idempotent, so re-submitting after a partial failure saves the remaining rows.
   if (ops.length) await col('attendance').bulkWrite(ops, { ordered: false });
   req.flash('success', `Attendance saved for ${ops.length} student(s) on ${date}.`);
@@ -290,7 +295,7 @@ router.post('/leaves/:id', async (req, res) => {
       if (dayOfWeek(d) === 0) continue;
       const key = { student_id: lr.student_id, date: d };
       ops.push({ updateOne: { filter: key, update: { $setOnInsert: { status: 'L', marked_by: req.user.id } }, upsert: true } });
-      ops.push({ updateOne: { filter: { ...key, status: 'A' }, update: { $set: { status: 'L' } } } });
+      ops.push({ updateOne: { filter: { ...key, status: 'A' }, update: { $set: { status: 'L' }, $unset: { parent_absence_notice: '' } } } });
     }
     if (ops.length) await col('attendance').bulkWrite(ops, { ordered: true });
   }

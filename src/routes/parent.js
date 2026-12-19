@@ -3,6 +3,7 @@ const express = require('express');
 const { col, byIds, insertWithId } = require('../db');
 const { requireRole } = require('../middleware/auth');
 const A = require('../services/academics');
+const { parentAbsenceNotices, absenceTranslator } = require('../services/absenceNotices');
 const { str, toInt, isValidDate, localDate, nowLocal, monthParam, addDays } = require('../utils');
 
 const router = express.Router();
@@ -10,7 +11,8 @@ router.use(requireRole('parent'));
 
 async function dashboard(req, res) {
   const today = localDate();
-  const children = await Promise.all((await A.childrenOf(req.user.id)).map(async (c) => {
+  const linkedChildren = await A.childrenOf(req.user.id);
+  const children = await Promise.all(linkedChildren.map(async (c) => {
     const [exams, summary, homeworkRows, att] = await Promise.all([
       A.reportCard(c.id),
       A.attendanceSummary(c.id),
@@ -26,8 +28,14 @@ async function dashboard(req, res) {
       todayStatus: att ? att.status : null,
     };
   }));
-  const [notices, events] = await Promise.all([A.noticesFor(req.user, 5), A.upcomingEvents(5)]);
-  res.render('parent/dashboard', { title: 'Parent Dashboard', children, notices, events });
+  const [notices, events, absenceNotices] = await Promise.all([
+    A.noticesFor(req.user, 5), A.upcomingEvents(5),
+    parentAbsenceNotices({ children: linkedChildren, today, attendance: col('attendance'), leaves: col('leave_requests') }),
+  ]);
+  res.set('Cache-Control', 'private, no-store');
+  res.render('parent/dashboard', { title: 'Parent Dashboard', children, notices, events, absenceNotices,
+    absenceText: absenceTranslator(res.locals.lang),
+  });
 }
 
 router.get('/child/:id', async (req, res) => {
